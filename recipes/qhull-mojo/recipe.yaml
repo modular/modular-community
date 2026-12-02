@@ -1,12 +1,12 @@
 {
   "package": {
     "name": "qhull-mojo",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "source": [
     {
       "git": "https://github.com/henlamp/qhull-mojo.git",
-      "rev": "9552f929fb126034cdb21d914efba3272c7f036a"
+      "rev": "ba625302c5da0108f59d26dd4d9c3b30eda13b49"
     },
     {
       "url": "https://github.com/qhull/qhull/archive/d1c2fc0caa5f644f3a0f220290d4a868c68ed4f6.tar.gz",
