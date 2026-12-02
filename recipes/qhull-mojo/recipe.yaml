@@ -1,0 +1,357 @@
+{
+  "package": {
+    "name": "qhull-mojo",
+    "version": "0.1.0"
+  },
+  "source": [
+    {
+      "git": "https://github.com/henlamp/qhull-mojo.git",
+      "rev": "9552f929fb126034cdb21d914efba3272c7f036a"
+    },
+    {
+      "url": "https://github.com/qhull/qhull/archive/d1c2fc0caa5f644f3a0f220290d4a868c68ed4f6.tar.gz",
+      "sha256": "421177cc21a7dcb4c1bbc51f65bc16f21d1f157814116bb5c341d694e23d154d",
+      "target_directory": "upstream"
+    }
+  ],
+  "build": {
+    "number": 0,
+    "string": "mojo120_0",
+    "skip": "not ((osx and arm64) or (linux and x86_64))",
+    "script": [
+      "export MODULAR_LIB=\"$PREFIX/lib\"",
+      "python tools/install.py --prefix \"$PREFIX\" --upstream upstream"
+    ],
+    "dynamic_linking": {
+      "binary_relocation": false
+    },
+    "files": [
+      "lib/qhull-mojo/**",
+      "lib/pkgconfig/qhull-mojo.pc",
+      "lib/pkgconfig/qhull-mojo-callbacks.pc",
+      "include/qhull-mojo/**",
+      "lib/mojo/qhull_mojo.mojoc",
+      "bin/qhull-mojo-build",
+      "share/qhull-mojo/**"
+    ]
+  },
+  "requirements": {
+    "build": [
+      {
+        "if": "osx and arm64",
+        "then": [
+          "bzip2 ==1.0.8 h4e30115_10",
+          "c-compiler ==2.0.0 h39478f8_1",
+          "ca-certificates ==2026.11.20 hbd8a1cb_0",
+          "cctools ==1030.6.3 llvm21_1_h8e84c17_7",
+          "cctools_impl_osx-arm64 ==1030.6.3 llvm21_1_h2e2604f_7",
+          "clang ==21.1.8 default_cfg_h7f0254a_8",
+          "clang-21 ==21.1.8 default_h42682e2_8",
+          "clang-scan-deps ==21.1.8 default_h42682e2_8",
+          "clang_impl_osx-arm64 ==21.1.8 default_hc11f16d_8",
+          "clangxx ==21.1.8 default_cfg_h7f0254a_8",
+          "clangxx_impl_osx-arm64 ==21.1.8 default_hc11f16d_8",
+          "compiler-rt ==21.1.8 hce30654_2",
+          "compiler-rt21 ==21.1.8 hdb3d66b_2",
+          "compiler-rt21_osx-arm64 ==21.1.8 hb8825d9_2",
+          "compiler-rt_osx-arm64 ==21.1.8 hce30654_2",
+          "cxx-compiler ==2.0.0 he3883d0_1",
+          "ld64 ==956.6 llvm21_1_h5d6df6c_7",
+          "ld64_osx-arm64 ==956.6 llvm21_1_h1a10cc4_7",
+          "libclang-cpp21.1 ==21.1.8 default_h42682e2_8",
+          "libclang-cpp23.1 ==23.1.6 default_h4132f09_1",
+          "libclang13 ==23.1.6 default_hd4fdf73_1",
+          "libcompiler-rt ==21.1.8 hdb3d66b_2",
+          "libcxx ==23.1.6 hc645fd0_0",
+          "libcxx-devel ==21.1.8 h6dc3340_4",
+          "libcxx-headers ==21.1.8 h707e725_4",
+          "libexpat ==2.11.0 h367fcd6_0",
+          "libffi ==3.7.0 h47dc5ef_1",
+          "libiconv ==1.18 he4c29f2_3",
+          "libllvm21 ==21.1.8 hddbdb6d_2",
+          "libllvm23 ==23.1.7 hf2e99a3_0",
+          "liblzma ==5.8.3 h8088a28_1",
+          "libsigtool ==0.1.3 h98dc951_1",
+          "libsqlite ==3.54.1 h34a968b_101",
+          "libxml2 ==2.15.4 hbf2ecac_2",
+          "libxml2-16 ==2.15.4 h01de95e_2",
+          "libzlib ==1.3.2 h8088a28_3",
+          "llvm-openmp ==23.1.6 hdb3d66b_0",
+          "llvm-tools ==21.1.8 hdb3d66b_2",
+          "llvm-tools-21 ==21.1.8 h4f3b2ec_2",
+          "mojo-compiler ==1.2.0 release",
+          "mojo-python ==1.2.0 release",
+          "ncurses ==6.6 he64c551_1",
+          "openssl ==3.6.5 h55eecbc_0",
+          "python ==3.12.13 hd1323d7_1_cpython",
+          "readline ==8.3 h8b90a29_1",
+          "sigtool-codesign ==0.1.3 h98dc951_1",
+          "tapi ==1600.0.11.8 hb561403_4",
+          "tk ==8.6.13 hbeba79b_4",
+          "tzdata ==2026e h5d301ff_0",
+          "zstd ==1.6.0 hc9dc16f_0"
+        ]
+      },
+      {
+        "if": "linux and x86_64",
+        "then": [
+          "_openmp_mutex ==4.5 20_gnu",
+          "binutils_impl_linux-64 ==2.46.1 default_hfdba357_103",
+          "bzip2 ==1.0.8 hda65f42_10",
+          "c-ares ==1.34.9 hebe6cf0_0",
+          "c-compiler ==2.0.0 ha29393d_1",
+          "ca-certificates ==2026.11.20 hbd8a1cb_0",
+          "cmake ==4.4.5 hff7ac6b_0",
+          "conda-gcc-specs ==15.3.0 h8846f6e_7",
+          "cxx-compiler ==2.0.0 hdab9b82_1",
+          "gcc ==15.3.0 hc6a0c74_7",
+          "gcc_impl_linux-64 ==15.3.0 h6ad849d_7",
+          "gxx ==15.3.0 hc6a0c74_7",
+          "gxx_impl_linux-64 ==15.3.0 h90d9265_7",
+          "icu ==79.1 py314hb486520_0",
+          "kernel-headers_linux-64 ==5.14.0 he073ed8_3",
+          "keyutils ==1.6.3 h7cc23a3_1",
+          "krb5 ==1.22.2 hbc21106_2",
+          "ld_impl_linux-64 ==2.46.1 default_hbd61a6d_103",
+          "libcurl ==8.23.0 ha042cf0_0",
+          "libedit ==3.1.20260512 pl5321h373387f_0",
+          "libev ==4.33 h280c20c_3",
+          "libexpat ==2.11.0 hd2095e1_0",
+          "libffi ==3.7.0 h81df57d_1",
+          "libgcc ==16.2.0 ha9f2e26_7",
+          "libgcc-devel_linux-64 ==15.3.0 h2b852eb_107",
+          "libgomp ==16.2.0 he0feb66_7",
+          "liblzma ==5.8.3 hb03c661_1",
+          "libnghttp2 ==1.71.0 hc5e5977_0",
+          "libnsl ==2.0.1 hb9d3cd8_1",
+          "libpsl ==0.23.1 h7fe8442_2",
+          "libsanitizer ==15.3.0 h54950a5_7",
+          "libsqlite ==3.54.1 hf739112_1",
+          "libssh2 ==1.11.1 h6154650_1",
+          "libstdcxx ==16.2.0 h934c35e_7",
+          "libstdcxx-devel_linux-64 ==15.3.0 hb2c5482_107",
+          "libuuid ==2.42.4 hcfc3c73_1",
+          "libuv ==1.52.1 h280c20c_1",
+          "libxcrypt ==4.4.38 h280c20c_0",
+          "libzlib ==1.3.2 h25fd6f3_3",
+          "mojo-compiler ==1.2.0 release",
+          "mojo-python ==1.2.0 release",
+          "ncurses ==6.6 hdb14827_1",
+          "openssl ==3.6.5 h781a0a9_0",
+          "patchelf ==0.19.3 hee9eb32_0",
+          "python ==3.12.13 h8ab3286_1_cpython",
+          "readline ==8.3 hd6e31c0_1",
+          "rhash ==1.4.6 hb03c661_2",
+          "sysroot_linux-64 ==2.34 h087de78_3",
+          "tk ==8.6.13 noxft_h1df4ec4_4",
+          "tzdata ==2026e h5d301ff_0",
+          "zstd ==1.5.7 hb78ec9c_7"
+        ]
+      }
+    ],
+    "host": [
+      {
+        "if": "osx and arm64",
+        "then": [
+          "bzip2 ==1.0.8 h4e30115_10",
+          "ca-certificates ==2026.11.20 hbd8a1cb_0",
+          "libexpat ==2.11.0 h367fcd6_0",
+          "libffi ==3.7.0 h47dc5ef_1",
+          "liblzma ==5.8.3 h8088a28_1",
+          "libmpdec ==4.0.0 h84a0fba_2",
+          "libpython ==3.14.10 h0af5753_101_cp314",
+          "libsqlite ==3.54.1 h34a968b_101",
+          "libzlib ==1.3.2 h8088a28_3",
+          "mojo-compiler ==1.2.0 release",
+          "mojo-python ==1.2.0 release",
+          "ncurses ==6.6 he64c551_1",
+          "openssl ==3.6.5 h55eecbc_0",
+          "python ==3.14.10 h44ed58d_101_cp314",
+          "python_abi ==3.14 9_cp314",
+          "readline ==8.3 h8b90a29_1",
+          "tk ==8.6.13 hbeba79b_4",
+          "tzdata ==2026e h5d301ff_0",
+          "zstd ==1.6.0 hc9dc16f_0"
+        ]
+      },
+      {
+        "if": "linux and x86_64",
+        "then": [
+          "_openmp_mutex ==4.5 20_gnu",
+          "bzip2 ==1.0.8 hda65f42_10",
+          "ca-certificates ==2026.11.20 hbd8a1cb_0",
+          "ld_impl_linux-64 ==2.46.1 bootstrap_ha15bf96_3",
+          "libexpat ==2.11.0 hd2095e1_0",
+          "libffi ==3.7.0 h81df57d_1",
+          "libgcc ==16.2.0 ha9f2e26_7",
+          "libgomp ==16.2.0 he0feb66_7",
+          "liblzma ==5.8.3 hb03c661_1",
+          "libmpdec ==4.0.0 hb03c661_2",
+          "libpython ==3.14.10 hd51c5da_101_cp314",
+          "libsqlite ==3.54.1 h0737f62_101",
+          "libuuid ==2.42.4 hcfc3c73_1",
+          "libzlib ==1.3.2 h25fd6f3_3",
+          "mojo-compiler ==1.2.0 release",
+          "mojo-python ==1.2.0 release",
+          "ncurses ==6.6 hdb14827_1",
+          "openssl ==3.6.5 h781a0a9_0",
+          "python ==3.14.10 heae1dce_101_cp314",
+          "python_abi ==3.14 9_cp314",
+          "readline ==8.3 hd6e31c0_1",
+          "tk ==8.6.13 noxft_h1df4ec4_4",
+          "tzdata ==2026e h5d301ff_0",
+          "zstd ==1.6.0 h5c3369b_0"
+        ]
+      }
+    ],
+    "run": [
+      "mojo-compiler ==1.2.0",
+      {
+        "if": "osx",
+        "then": "__osx >=15.0"
+      },
+      {
+        "if": "linux",
+        "then": "__glibc >=2.34"
+      }
+    ],
+    "ignore_run_exports": {
+      "from_package": [
+        "_openmp_mutex",
+        "binutils_impl_linux-64",
+        "bzip2",
+        "c-ares",
+        "ca-certificates",
+        "cctools",
+        "cctools_impl_osx-arm64",
+        "clang",
+        "clang-21",
+        "clang-scan-deps",
+        "clang_impl_osx-arm64",
+        "clangxx",
+        "clangxx_impl_osx-arm64",
+        "compiler-rt",
+        "compiler-rt21",
+        "compiler-rt21_osx-arm64",
+        "compiler-rt_osx-arm64",
+        "conda-gcc-specs",
+        "cxx-compiler",
+        "gcc",
+        "gcc_impl_linux-64",
+        "gxx",
+        "gxx_impl_linux-64",
+        "icu",
+        "kernel-headers_linux-64",
+        "keyutils",
+        "krb5",
+        "ld64",
+        "ld64_osx-arm64",
+        "ld_impl_linux-64",
+        "libclang-cpp21.1",
+        "libclang-cpp23.1",
+        "libclang13",
+        "libcompiler-rt",
+        "libcurl",
+        "libcxx",
+        "libcxx-devel",
+        "libcxx-headers",
+        "libedit",
+        "libev",
+        "libexpat",
+        "libffi",
+        "libgcc",
+        "libgcc-devel_linux-64",
+        "libgomp",
+        "libiconv",
+        "libllvm21",
+        "libllvm23",
+        "liblzma",
+        "libmpdec",
+        "libnghttp2",
+        "libnsl",
+        "libpsl",
+        "libpython",
+        "libsanitizer",
+        "libsigtool",
+        "libsqlite",
+        "libssh2",
+        "libstdcxx",
+        "libstdcxx-devel_linux-64",
+        "libuuid",
+        "libuv",
+        "libxcrypt",
+        "libxml2",
+        "libxml2-16",
+        "libzlib",
+        "llvm-openmp",
+        "llvm-tools",
+        "llvm-tools-21",
+        "mojo-python",
+        "ncurses",
+        "openssl",
+        "python",
+        "python_abi",
+        "readline",
+        "rhash",
+        "sigtool-codesign",
+        "tapi",
+        "tk",
+        "tzdata",
+        "zstd"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "requirements": {
+        "run": [
+          "c-compiler ==2.0.0",
+          "pkg-config ==0.29.2",
+          "python ==3.12.13"
+        ]
+      },
+      "files": {
+        "source": [
+          "tests/consumer.c",
+          "tests/compat_callbacks.c",
+          "tests/installed.py",
+          "tests/api_reference.mojo",
+          "tests/mojo_api.mojo",
+          "examples/hull.mojo",
+          "tools/cases.py",
+          "tools/api_reference.py"
+        ]
+      },
+      "script": [
+        "python tests/installed.py \"$PREFIX\""
+      ]
+    },
+    {
+      "script": [
+        "qhull-mojo-build smoke.mojo -o smoke",
+        "./smoke"
+      ],
+      "files": {
+        "recipe": [
+          "smoke.mojo"
+        ]
+      }
+    }
+  ],
+  "about": {
+    "homepage": "https://github.com/henlamp/qhull-mojo",
+    "repository": "https://github.com/henlamp/qhull-mojo",
+    "license": "LicenseRef-Qhull AND Apache-2.0",
+    "license_file": [
+      "COPYING.txt",
+      "LICENSE-APACHE",
+      "NOTICE"
+    ],
+    "summary": "Reentrant Qhull geometry library in Mojo"
+  },
+  "extra": {
+    "maintainers": [
+      "henlamp"
+    ]
+  }
+}
