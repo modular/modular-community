@@ -1,16 +1,16 @@
 {
   "package": {
     "name": "filelock-mojo",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "source": {
     "git": "https://github.com/henlamp/filelock-mojo.git",
-    "rev": "5bbf339e870cc60b35f22793472bc6f48057651f"
+    "rev": "e1f302ae5909eec7d07a7a740d6c6dada75306e2"
   },
   "build": {
     "number": 0,
-    "string": "mojo110_0",
-    "skip": "not (osx and arm64)",
+    "string": "mojo120_0",
+    "skip": "not ((osx and arm64) or (linux and x86_64))",
     "files": [
       "lib/mojo/filelock_mojo.mojoc"
     ],
@@ -21,13 +21,13 @@
   },
   "requirements": {
     "build": [
-      "mojo-compiler ==1.1.0"
+      "mojo-compiler ==1.2.0"
     ],
     "host": [
-      "mojo-compiler ==1.1.0"
+      "mojo-compiler ==1.2.0"
     ],
     "run": [
-      "mojo-compiler ==1.1.0"
+      "mojo-compiler ==1.2.0"
     ]
   },
   "tests": [
