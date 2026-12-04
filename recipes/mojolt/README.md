@@ -5,7 +5,11 @@ based on [mojo-websockets](https://github.com/msaelices/mojo-websockets).
 This recipe supports Linux x86-64 only. It pins the source to commit
 `ce5edcf7b4cfcd4145f80042faac208b0f09fec5` and the compiler to exactly 1.2.0.
 The revision is a Git commit SHA, not an archive SHA256 checksum.
-The recipe and its local tests are distributed under the [MIT license](LICENSE).
+The recipe and its local tests are distributed under the
+[MIT license](https://github.com/ersh04/mojolt/blob/ce5edcf7b4cfcd4145f80042faac208b0f09fec5/LICENSE).
+The package metadata uses `LICENSE` from that pinned source checkout. Do not add
+a second `LICENSE` beside this recipe: rattler-build 0.30 tries to copy both files
+to `info/licenses/LICENSE` and fails because the destination already exists.
 
 The build invokes the upstream native and package targets. It installs
 `lib/mojo/mojolt.mojoc`, `lib/mojolt/transport.o`, `lib/libmojolt_native.a`,
