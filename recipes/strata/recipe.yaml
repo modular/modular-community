@@ -1,6 +1,6 @@
 context:
-  version: "0.2.2"
-  mojo_version: "=1.0.0"
+  version: "0.2.3"
+  mojo_version: "==1.0.0"
 
 package:
   name: strata
@@ -8,7 +8,7 @@ package:
 
 source:
   - git: https://github.com/ethqnol/strata-mojo.git
-    rev: 35a5113d9f62d9e5e8a5f3a531c5b157628f52b1
+    rev: a32673b63a570c45a734f9a60e881dce69847bd3
 
 build:
   number: 0
@@ -47,11 +47,14 @@ tests:
         - tests/
 
 about:
-  homepage: https://ethqnol.github.io/strata-mojo
+  homepage: https://strata-ml.dev
+  documentation: https://strata-ml.dev
   repository: https://github.com/ethqnol/strata-mojo
   license: MIT
   license_file: LICENSE
   summary: Strata is a high-performance machine learning library written in native Mojo. It provides scikit-learn compatible estimator APIs while taking advantage of Mojo's compile-time optimizations and SIMD acceleration.
+  description: |
+    Strata is a native machine learning and linear algebra library written in Mojo. It provides scikit-learn-compatible estimators, dense and sparse matrix containers, zero-copy binary serialization, and composable pipelines with native SIMD and LAPACK acceleration.
 
 extra:
   maintainers:
