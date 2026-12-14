@@ -1,5 +1,5 @@
 context:
-  version: "0.1.0"
+  version: "0.2.0"
   mojo_version: "==1.2.0"
 
 package:
@@ -9,7 +9,7 @@ package:
 source:
   # Full SHA of the release commit.
   - git: https://github.com/saalineo/difpatch.git
-    rev: "b944966f3cf37b6d164fa9bef795fd828b4eef89"
+    rev: "0ec4ad737c67d79118dc5c350f92fdd84c2056bc"
 
 build:
   number: 0
