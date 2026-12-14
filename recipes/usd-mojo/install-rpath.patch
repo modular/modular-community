@@ -1,6 +1,6 @@
 --- a/tools/conda_install.py
 +++ b/tools/conda_install.py
-@@ -22,0 +23,22 @@
+@@ -13,0 +14,22 @@
 +
 +
 +def normalize_linux_rpath(bridge, native):
@@ -23,6 +23,6 @@
 +    ).strip()
 +    if actual != "$ORIGIN":
 +        raise RuntimeError("Installed bridge runtime search path is not relative")
-@@ -108,0 +131,2 @@
+@@ -96,0 +119,2 @@
 +    elif sys.platform == "linux":
 +        normalize_linux_rpath(bridge, native)

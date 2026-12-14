@@ -1,0 +1,75 @@
+context:
+  version: "1.2.0"
+
+package:
+  name: mojolt
+  version: ${{ version }}
+
+source:
+  git: https://github.com/ersh04/mojolt.git
+  rev: ce5edcf7b4cfcd4145f80042faac208b0f09fec5
+
+build:
+  number: 0
+  skip: target_platform != "linux-64"
+  script:
+    - python scripts/install_conda.py --check
+    - export MOJO="$(command -v mojo)"
+    - python scripts/build.py native package --build-dir build/conda
+    - python scripts/install_conda.py --build-dir build/conda --prefix "${PREFIX}"
+
+requirements:
+  build:
+    - python >=3.14,<3.15
+    - mojo-compiler ==1.2.0
+    - ${{ compiler('c') }}
+  host:
+    - mojo-compiler ==1.2.0
+  ignore_run_exports:
+    by_name:
+      - libgcc
+  run:
+    - mojo-compiler ==1.2.0
+    - __glibc >=2.34
+
+tests:
+  - package_contents:
+      files:
+        - lib/mojo/mojolt.mojoc
+        - lib/mojolt/transport.o
+        - lib/libmojolt_native.a
+        - include/mojolt/control.h
+        - include/mojolt/threading.h
+        - share/licenses/mojolt/LICENSE
+        - share/mojolt/examples/multithreaded_server.mojo
+  - script:
+      - python tests/check_installed.py
+    requirements:
+      run:
+        - python >=3.14,<3.15
+    files:
+      recipe:
+        - tests/check_installed.py
+        - tests/native_smoke.mojo
+      source:
+        - tests/**
+        - native/**
+        - scripts/build.py
+        - scripts/test.py
+
+about:
+  homepage: https://github.com/ersh04/mojolt
+  repository: https://github.com/ersh04/mojolt
+  documentation: https://github.com/ersh04/mojolt#readme
+  license: MIT
+  license_file: LICENSE
+  summary: WebSocket client and epoll server for Mojo 1.2.0 on Linux
+  description: |
+    Synchronous WebSocket client and server with independent worker reactors,
+    bounded task queues, and native Linux socket and POSIX thread bridges.
+    Applications explicitly link the installed native object or static archive.
+
+extra:
+  maintainers:
+    - ersh04
+  project_name: mojolt

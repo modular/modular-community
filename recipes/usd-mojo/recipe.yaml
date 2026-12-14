@@ -1,11 +1,11 @@
 {
   "package": {
     "name": "usd-mojo",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "source": {
     "git": "https://github.com/henlamp/usd-mojo.git",
-    "rev": "8908e9815627d4d478edb59fe074166fb7962268",
+    "rev": "0b987dcf74014b690749c906f521804ba4ffa603",
     "patches": [
       "install-rpath.patch"
     ]
@@ -51,6 +51,7 @@
     "host": [
       "mojo-compiler ==1.2.0",
       "openusd ==26.08",
+      "libopensubdiv ==3.7.0",
       "python 3.12.*",
       {
         "if": "osx",
@@ -68,6 +69,7 @@
     "run": [
       "mojo-compiler ==1.2.0",
       "openusd ==26.08",
+      "libopensubdiv ==3.7.0",
       "python 3.12.*",
       {
         "if": "osx",
@@ -110,6 +112,8 @@
       "THIRD_PARTY_NOTICES.md",
       "licenses/OpenUSD-LICENSE.txt",
       "licenses/OpenUSD-NOTICE.txt",
+      "licenses/OpenSubdiv-LICENSE.txt",
+      "licenses/OpenSubdiv-NOTICE.txt",
       "licenses/MaterialX-LICENSE.txt"
     ],
     "summary": "Typed Mojo access to OpenUSD scenes and geometry"
