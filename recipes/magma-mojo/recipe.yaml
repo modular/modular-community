@@ -8,7 +8,7 @@ package:
 
 source:
   - git: https://github.com/ethqnol/magma.git
-    rev: v0.1.0
+    rev: 62ccb5b3f3351ec08a6df2b2a6dd1095764c5f3f
 
 build:
   number: 0
@@ -22,10 +22,10 @@ requirements:
     - mojo-compiler ${{ mojo_version }}
   host:
     - mojo-compiler ${{ mojo_version }}
-    - max
+    - max-core
   run:
     - mojo-compiler ${{ mojo_version }}
-    - max
+    - max-core
 
 tests:
   - script:
@@ -36,7 +36,7 @@ tests:
     requirements:
       run:
         - mojo ${{ mojo_version }}
-        - max
+        - max-core
     files:
       recipe:
         - test_package.mojo
