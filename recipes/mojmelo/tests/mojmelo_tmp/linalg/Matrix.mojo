@@ -1,5 +1,5 @@
 from .mojmelo_matmul import matmul
-from std.memory import unsafe_memcpy, unsafe_memset_zero, Layout
+from std.memory import unsafe_memcpy, unsafe_memset_zero, alloc, Layout
 from std.sys import simd_width_of, CompilationTarget
 from std import math, random
 from mojmelo.linalg.utils import cast
@@ -27,11 +27,11 @@ struct Matrix(Copyable, ImplicitlyCopyable, Sized):
 
     # initialize by copying from Pointer
     @inline(.always)
-    def __init__(out self, height: Int, width: Int, data: OptionalPointer[Float32, MutUntrackedOrigin] = None, order: String = 'c'):
+    def __init__(out self, height: Int, width: Int, data: Optional[Pointer[Float32, MutUntrackedOrigin]] = None, order: String = 'c'):
         self.height = height
         self.width = width
         self.size = height * width
-        self.data = alloc(Layout[Float32](count=self.size)).unsafe_leak()
+        self.data = alloc(Layout[Float32](length=self.size)).unsafe_leak()
         self.order = order.lower()
         if data:
             unsafe_memcpy(dest=self.data, src=data.value(), count=self.size)
@@ -40,7 +40,7 @@ struct Matrix(Copyable, ImplicitlyCopyable, Sized):
         self.height = copy.height
         self.width = copy.width
         self.size = copy.size
-        self.data = alloc(Layout[Float32](count=self.size)).unsafe_leak()
+        self.data = alloc(Layout[Float32](length=self.size)).unsafe_leak()
         self.order = copy.order
         unsafe_memcpy(dest=self.data, src=copy.data, count=self.size)
 
