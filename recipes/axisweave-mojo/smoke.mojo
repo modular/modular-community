@@ -1,7 +1,12 @@
 from std.collections import Array, ImmSpan, List, Span
 from std.testing import assert_equal
 from std.sys.info import size_of
-from axisweave.gpu import DeviceTransform, DeviceEinsum
+from axisweave.gpu import (
+    DeviceTransform,
+    DeviceEinsum,
+    DeviceTransform64,
+    DeviceRows,
+)
 from axisweave import (
     StaticRecipe,
     plan,
@@ -9,15 +14,29 @@ from axisweave import (
     packing_plan,
     einsum_plan,
     mix_plan,
+    gather_rows,
+    scatter_rows_into,
+    segment_sum,
 )
 
 
 def main() raises:
     comptime assert size_of[DeviceTransform]() > 0
     comptime assert size_of[DeviceEinsum]() > 0
+    comptime assert size_of[DeviceTransform64]() > 0
+    comptime assert size_of[DeviceRows]() > 0
     var values: List[Float32] = [0, 1, 2, 3, 4, 5]
     var shape: List[Int] = [2, 3]
     var expected: List[Float32] = [0, 3, 1, 4, 2, 5]
+    var indices: List[Int] = [1, 0, 1]
+    var selected: List[Float32] = [3, 4, 5, 0, 1, 2, 3, 4, 5]
+    assert_equal(gather_rows(ImmSpan(values), ImmSpan(indices), 3), selected)
+    var scattered = List[Float32](length=6, fill=-1)
+    scatter_rows_into(ImmSpan(selected), ImmSpan(indices), 3, Span(scattered))
+    assert_equal(scattered, values)
+    var offsets: List[Int] = [0, 2]
+    var totals: List[Float32] = [3, 5, 7]
+    assert_equal(segment_sum(ImmSpan(values), ImmSpan(offsets), 3), totals)
     var recipe = plan("a b -> b a", Span(shape))
     assert_equal(execute(recipe, Span(values)), expected)
     var static = StaticRecipe["a b -> b a", 2, 3]()

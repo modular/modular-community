@@ -1,16 +1,16 @@
 {
   "package": {
     "name": "axisweave-mojo",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "source": {
     "git": "https://github.com/henlamp/axisweave-mojo.git",
-    "rev": "1f8b10071573ab55f9593a174982ed2aab1f42f1"
+    "rev": "7e648f8c6df80413b2a1706b22c7831576003bf9"
   },
   "build": {
     "number": 0,
-    "string": "mojo110_0",
-    "skip": "not (osx and arm64)",
+    "string": "mojo120_0",
+    "skip": "not ((osx and arm64) or (linux and x86_64))",
     "files": [
       "lib/mojo/axisweave.mojoc"
     ],
@@ -21,16 +21,16 @@
   },
   "requirements": {
     "build": [
-      "mojo-compiler ==1.1.0",
-      "max-core ==26.6.0"
+      "mojo-compiler ==1.2.0",
+      "max-core ==26.7.0"
     ],
     "host": [
-      "mojo-compiler ==1.1.0",
-      "max-core ==26.6.0"
+      "mojo-compiler ==1.2.0",
+      "max-core ==26.7.0"
     ],
     "run": [
-      "mojo-compiler ==1.1.0",
-      "max-core ==26.6.0"
+      "mojo-compiler ==1.2.0",
+      "max-core ==26.7.0"
     ]
   },
   "tests": [
