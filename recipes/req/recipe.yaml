@@ -1,7 +1,7 @@
 context:
-  version: "0.2.0"
-  mojo_version: "==1.1.0"
-  req_commit: "88617b3c4a69f127a8267be1d008c0c704022c9c"
+  version: "0.3.0"
+  mojo_version: "==1.3.0"
+  req_commit: "208d4e5c657ce10449f1d07e00e2ca49703b3557"
 
 package:
   name: req
@@ -11,7 +11,7 @@ source:
   - git: https://github.com/mojoto/req.mojo.git
     rev: ${{ req_commit }}
   - git: https://github.com/ehsanmok/json.git
-    rev: 0bae1f3815d249efa6cb0a3483eb6658700635e5  # v0.4.1
+    rev: ba7d7ef588851c69b01ad0fd45021f5b926c05c0  # v0.4.3
     target_directory: vendor/json
 
 build:
@@ -53,6 +53,8 @@ requirements:
     - mojo-compiler ${{ mojo_version }}
     - ${{ pin_compatible('libcurl') }}
     - ${{ pin_compatible('libzlib') }}
+    - libbrotlidec >=1,<2
+    - zstd >=1.5,<2
 
 tests:
   - script:
@@ -86,12 +88,12 @@ about:
     - vendor/json/NOTICE
   summary: A synchronous HTTP client for Mojo.
   description: |
-    Send HTTP/1.1 and opt-in HTTP/2 requests with JSON, multipart and file
-    uploads, HTTP/HTTPS proxies, connection pool limits, hooks, injectable
-    transports, response iterators, and verified TLS.
+    Send HTTP/1.1 and opt-in HTTP/2 requests with bounded concurrency,
+    retries, total timeouts, resumable downloads and streaming uploads.
+    Read SSE and NDJSON streams and decode gzip, deflate, Brotli and Zstandard.
     Includes the native shared library and the CPU source modules from
-    ehsanmok/json 0.4.1. The native transport loads automatically from
-    the active environment; consumers need no extra linker flags.
+    ehsanmok/json 0.4.3. The native transport loads automatically from
+    the active environment without extra linker flags.
 
 extra:
   project_name: Req
