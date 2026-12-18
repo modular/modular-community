@@ -1,6 +1,6 @@
 context:
-  version: "1.1.0"
-  mojo_version: "=1.1.0"
+  version: "1.2.0"
+  mojo_version: "==1.3.0"
 
 package:
   name: morrow
@@ -8,7 +8,7 @@ package:
 
 source:
   - git: https://github.com/mojoto/morrow.mojo.git
-    rev: 07202bdf933c87269273cf3cf8a208abf47a9884  # v1.1.0
+    rev: 06708a3de72f8a4ca733305ead2338b9e9501a6d  # v1.2.0
 
 build:
   number: 0
@@ -29,7 +29,9 @@ tests:
   - script:
       - if: unix
         then:
-          - mojo run test.mojo
+          - mojo run --Werror test.mojo
+          - mojo build --Werror test.mojo -o test-morrow
+          - ./test-morrow
     files:
       recipe:
         - test.mojo
@@ -37,6 +39,7 @@ tests:
 about:
   homepage: https://github.com/mojoto/morrow.mojo
   repository: https://github.com/mojoto/morrow.mojo
+  documentation: https://mojoto.github.io/morrow.mojo/
   license: Apache-2.0
   license_file: LICENSE
   summary: Human-friendly date and time utilities for Mojo.
