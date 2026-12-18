@@ -1,0 +1,65 @@
+context:
+  version: "0.1.0"
+  # A precompiled .mojoc only loads in the compiler that built it, so the
+  # compiler is pinned exactly.
+  mojo_version: "1.3.0"
+
+package:
+  name: molina
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/bpr/molina.git
+    rev: af0f2b66f77ddb4ee56eeca52eedb0ac9c971abd
+
+build:
+  number: 0
+  skip:
+    # the thread pool makes x86-64 Linux futex syscalls (molina/parallel.mojo)
+    - not (linux and x86_64)
+  script:
+    - mkdir -p ${{ PREFIX }}/lib/mojo
+    - mojo precompile molina -o ${{ PREFIX }}/lib/mojo/molina.mojoc
+
+requirements:
+  build:
+    - mojo-compiler ==${{ mojo_version }}
+  host:
+    - mojo-compiler ==${{ mojo_version }}
+  run:
+    - mojo-compiler ==${{ mojo_version }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - mojo run test_package.mojo
+    files:
+      recipe:
+        - test_package.mojo
+  - package_contents:
+      files:
+        - lib/mojo/molina.mojoc
+
+about:
+  homepage: https://github.com/bpr/molina
+  repository: https://github.com/bpr/molina
+  documentation: https://github.com/bpr/molina#readme
+  license: MIT
+  license_file:
+    - LICENSE
+    - NOTICE
+  summary: Linear algebra in pure Mojo, sparse direct and iterative solvers
+  description: |
+    molina is linear algebra in pure Mojo: RealArray vectors and dense
+    matrices and CSRMatrix; dense LU, Cholesky, symmetric eigenvalues and
+    minimum-norm least squares; AMD ordering, simplicial and supernodal
+    sparse LDL^T and Cholesky, and sparse LU with partial pivoting (ports
+    of faer's); the Krylov solvers cg, minres and lsqr; shift-invert
+    Lanczos; and smoothed-aggregation algebraic multigrid (after amgcl).
+    It imports nothing but Mojo's standard library, and its parallel loops
+    run on its own thread pool. Linux x86-64 only.
+
+extra:
+  maintainers:
+    - bpr
