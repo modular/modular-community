@@ -1,12 +1,12 @@
 context:
-  version: 1.8.1
+  version: 1.9.0
 package:
   name: "mojo_csv"
   version: ${{ version }}
 
 source:
   - git: https://github.com/Phelsong/mojo_csv.git
-    rev: 05bc8a20db7b56fd81a966c63e4ff5085d294bcc
+    rev: 679a1720b52f81848715b03862ca9ae6b9c6cee8
 
 build:
   number: 0
@@ -15,9 +15,11 @@ build:
 
 requirements:
   host:
-    - max >=26.3.0,<27.0
+    - mojo-compiler >=1.3.0,<1.3.9
+    - max-core >=26.8.0,<27.0
   run:
-    - ${{ pin_compatible('max') }}
+    - mojo-compiler >=1.3.0,<1.3.9
+    - max-core >=26.8.0,<27.0
 
 tests:
   - script:
@@ -29,7 +31,8 @@ tests:
         - test_pack.mojo
     requirements:
       run:
-        - max >=26.3.0,<27.0
+        - mojo-compiler >=1.3.0,<1.3.9
+        - max-core >=26.8.0,<27.0
 
 about:
   homepage: https://github.com/Phelsong/mojo_csv
