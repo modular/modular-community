@@ -1,0 +1,60 @@
+context:
+  version: "0.1.0"
+  # A precompiled .mojoc only loads in the compiler that built it, so the
+  # compiler is pinned exactly.
+  mojo_version: "1.3.0"
+
+package:
+  name: proptest
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/bpr/proptest.git
+    rev: cb5c746a8d8a033e220d36b67f04f1e386d672d9
+
+build:
+  number: 0
+  script:
+    - mkdir -p ${{ PREFIX }}/lib/mojo
+    - mojo precompile proptest -o ${{ PREFIX }}/lib/mojo/proptest.mojoc
+
+requirements:
+  build:
+    - mojo-compiler ==${{ mojo_version }}
+  host:
+    - mojo-compiler ==${{ mojo_version }}
+  run:
+    - mojo-compiler ==${{ mojo_version }}
+
+tests:
+  - script:
+      - if: unix
+        then:
+          - mojo run test_package.mojo
+    files:
+      recipe:
+        - test_package.mojo
+  - package_contents:
+      files:
+        - lib/mojo/proptest.mojoc
+
+about:
+  homepage: https://github.com/bpr/proptest
+  repository: https://github.com/bpr/proptest
+  documentation: https://github.com/bpr/proptest#readme
+  license: MIT
+  license_file: LICENSE
+  summary: Property-based testing for Mojo, inspired by Python's Hypothesis
+  description: |
+    proptest is a property testing framework (the QuickCheck family)
+    inspired by Python's Hypothesis, with ideas from Rust's proptest and
+    quickcheck, Haskell's QuickCheck, and C++'s RapidCheck. It generates
+    test inputs from strategies or from types, runs a property against them,
+    and shrinks any failing input to a minimal example, using Hypothesis's
+    Conjecture engine (choice-sequence generation and shrinking). It also
+    has an example database, targeting, stateful and model-based testing,
+    constraint types, coverage checking, and from_regex.
+
+extra:
+  maintainers:
+    - bpr
