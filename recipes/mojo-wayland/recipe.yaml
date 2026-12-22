@@ -1,5 +1,5 @@
 context:
-  version: "1.2.0"
+  version: "1.3.0"
 
 package:
   name: "mojo-wayland"
@@ -7,7 +7,7 @@ package:
 
 source:
   - git: https://github.com/Phelsong/mojo-wayland.git
-    rev: 41383a9d90ca0b6f50140a3e4594bdacd4152095
+    rev: 57edfb6b373103d7796dcd15822f6050e4e8f240
 
 build:
   number: 0
@@ -34,7 +34,7 @@ build:
 requirements:
   build:
     - ${{ compiler('c') }}
-    - mojo-compiler ==1.2.0
+    - mojo-compiler ==1.3.0
     # wayland floor: every C symbol the shim/bindings use
     # (wl_proxy_marshal_array_constructor_versioned, wl_proxy_add_dispatcher,
     # wl_proxy_get_version) exists since 1.10; 1.23 is the oldest TESTED
@@ -42,10 +42,10 @@ requirements:
     # wayland/core.mojo.
     - wayland >=1.23,<1.27
   host:
-    - mojo-compiler ==1.2.0
+    - mojo-compiler ==1.3.0
     - wayland >=1.23,<1.27
   run:
-    - mojo-compiler ==1.2.0
+    - mojo-compiler ==1.3.0
     - wayland >=1.23,<1.27
 
 tests:
@@ -61,7 +61,7 @@ tests:
         - test_pack.mojo
     requirements:
       run:
-        - mojo-compiler ==1.2.0
+        - mojo-compiler ==1.3.0
 
 about:
   homepage: https://github.com/Phelsong/mojo-wayland
