@@ -1,6 +1,6 @@
 context:
-  version: "0.2.3"
-  mojo_version: "==1.0.0"
+  version: "0.2.4"
+  mojo_version: ">=1.3.0,<1.4.0"
 
 package:
   name: strata
@@ -8,7 +8,7 @@ package:
 
 source:
   - git: https://github.com/ethqnol/strata-mojo.git
-    rev: a32673b63a570c45a734f9a60e881dce69847bd3
+    rev: b746370f035e84e6b5c8a1244e9fcff2dd3857d3
 
 build:
   number: 0
