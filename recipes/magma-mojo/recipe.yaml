@@ -8,7 +8,7 @@ package:
 
 source:
   - git: https://github.com/ethqnol/magma.git
-    rev: cd7483b31551fe01919d3c9f91804808e91d7ec8
+    rev: def5006cda5413f1a74586c3d8a18ad5a64457eb
 
 build:
   number: 0
