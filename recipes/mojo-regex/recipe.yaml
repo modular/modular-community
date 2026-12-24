@@ -1,5 +1,5 @@
 context:
-  version: 0.22.0
+  version: 0.22.1
   # A .mojoc only loads in the compiler version that built it.
   mojo_version: "==1.3.0"
 about:
@@ -34,4 +34,4 @@ requirements:
     - mojo-compiler ${{ mojo_version }}
 source:
   - git: https://github.com/msaelices/mojo-regex.git
-    rev: a89ff34cc178cf1b7edc2cc46e9c10d02ae3a3c6
+    rev: 2a0bea9ec0d84207fe8180bfce4b89b451fa43cf
