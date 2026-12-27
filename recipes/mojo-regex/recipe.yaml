@@ -7,8 +7,9 @@ about:
     \ regex library featuring a hybrid DFA/NFA/PikeVM/LazyDFA engine architecture\
     \ that automatically optimizes pattern matching based on complexity.\n\nIt aims\
     \ to provide a similar interface as the [re](https://docs.python.org/3/library/re.html)\
-    \ stdlib package while leveraging Mojo's performance capabilities.\n\nBeats Python's\
-    \ C-based `re` module on 97% of benchmarks. Beats Rust's `regex` crate on 83%.\n\
+    \ stdlib package while leveraging Mojo's performance capabilities.\n\nFaster than\
+    \ Python's C-based `re` module on all 76 shared benchmarks, and than Rust's `regex`\
+    \ crate on about 85%.\n\
     \nSupports compile-time pattern specialization: pass the pattern as a comptime\
     \ parameter (`search[\"hello\"](text)`) and the regex is compiled while your program\
     \ builds."
