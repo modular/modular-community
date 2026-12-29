@@ -1,0 +1,68 @@
+context:
+  version: "0.3.0"
+  mojo_version: "==1.3.0"
+
+package:
+  name: mojo-io-uring
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/Str-Gen/io_uring.git
+    rev: 64aeba92f33736d1ce8621c4b3fd2396398df231
+
+build:
+  number: 0
+  # io_uring is a Linux interface.
+  skip:
+    - not linux
+  files:
+    - lib/mojo/io_uring.mojoc
+  script:
+    - mkdir -p "$PREFIX/lib/mojo"
+    - mojo precompile io_uring -o "$PREFIX/lib/mojo/io_uring.mojoc"
+
+requirements:
+  build:
+    - mojo-compiler ${{ mojo_version }}
+  host:
+    - mojo-compiler ${{ mojo_version }}
+  run:
+    - mojo-compiler ${{ mojo_version }}
+
+tests:
+  - script:
+      # No source include path: imports must resolve to the installed package.
+      # These submit real reads and writes, so the host must permit io_uring.
+      - mojo run -D ASSERT=all tests/mojix/test_abi.mojo
+      - mojo run -D ASSERT=all tests/io_uring/test_positioned.mojo
+      - mojo run -D ASSERT=all tests/io_uring/test_direct.mojo
+      - mojo run -D ASSERT=all tests/io_uring/test_read_queue.mojo
+      - mojo run -D ASSERT=all tests/io_uring/test_write.mojo
+      - mojo run examples/read_ranges.mojo README.md
+      - mojo run examples/ring_read.mojo README.md
+    requirements:
+      run:
+        - gcc_${{ target_platform }}
+    files:
+      source:
+        - tests/mojix/test_abi.mojo
+        - tests/io_uring/test_positioned.mojo
+        - tests/io_uring/test_direct.mojo
+        - tests/io_uring/test_read_queue.mojo
+        - tests/io_uring/test_write.mojo
+        - examples/read_ranges.mojo
+        - examples/ring_read.mojo
+        - README.md
+
+about:
+  homepage: https://github.com/Str-Gen/io_uring
+  repository: https://github.com/Str-Gen/io_uring
+  license: Apache-2.0 WITH LLVM-exception
+  license_file:
+    - LICENSE
+  summary: Fast file reads and writes with io_uring for Linux in Mojo
+
+extra:
+  project_name: mojo-io-uring
+  maintainers:
+    - Str-Gen
