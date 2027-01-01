@@ -1,6 +1,6 @@
 context:
   version: "0.1.1"
-  mojo_version: "=1.0.0"
+  mojo_version: "=1.3.0"
 
 package:
   name: mbpe
@@ -8,10 +8,10 @@ package:
 
 source:
   - git: https://github.com/ratulb/mbpe.git
-    rev: 713b54e83c6d0edf16f05af68133980dcc92cf8b
+    rev: 5b82f4b367a1fd156b4fd72c680a1f2b3755cd66
 
 build:
-  number: 2
+  number: 8
   script:
     - mojo precompile bpe -o ${{ PREFIX }}/lib/mojo/bpe.mojoc
     - mkdir -p ${{ PREFIX }}/share/mbpe/data
