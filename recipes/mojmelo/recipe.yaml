@@ -7,13 +7,31 @@ package:
 
 source:
   - git: https://github.com/yetalit/mojmelo.git
-    rev: 80aa4f662ce92823ef72fe051d7d9ccf36dc3178
+    rev: 1ec3a83d2f1dbb775d19cdb56966ae2defc58106
 
 build:
-  number: 0
+  number: 1
   script:
+    - mkdir -p ${{ PREFIX }}/lib/mojo ${{ PREFIX }}/bin
     - mojo precompile pixi/mojmelo/linalg/mojmelo_matmul -o ${{ PREFIX }}/lib/mojo/mojmelo_matmul.mojoc
     - mojo precompile pixi/mojmelo -o ${{ PREFIX }}/lib/mojo/mojmelo.mojoc
+    - |
+      cat > ${{ PREFIX }}/bin/mojmelo-setup <<'SCRIPT'
+      #!/usr/bin/env bash
+      set -euo pipefail
+      path="./.pixi/envs/default/etc/conda/test-files/mojmelo/0/tests"
+      curr=$(pwd)
+      cd $path
+      trap 'rm -f "$(pwd)/mojmelo_setup"' EXIT
+      mojo build mojmelo_setup.mojo -o mojmelo_setup
+      ./mojmelo_setup
+      for i in 1 2 3 4 5 6 7 8 9; do
+        ./mojmelo_setup "$i"
+      done
+      cd $curr
+      mojo precompile $path/mojmelo_tmp/linalg/mojmelo_matmul -o ./.pixi/envs/default/lib/mojo/mojmelo_matmul.mojoc
+      SCRIPT
+    - chmod +x ${{ PREFIX }}/bin/mojmelo-setup
 requirements:
   host:
     - mojo-compiler >=1.3.0,<2
@@ -24,20 +42,19 @@ tests:
   - script:
       - if: unix
         then:
-          - mojo tests/setup.mojo
+          - mojo tests/mojmelo_setup.mojo
     requirements:
       run:
         - mojo-compiler >=1.3.0,<2
     files:
       recipe:
-        - tests/setup.mojo
-        - tests/setup.sh
+        - tests/mojmelo_setup.mojo
         - tests/mojmelo_tmp/__init__.mojo
         - tests/mojmelo_tmp/linalg/*.mojo
         - tests/mojmelo_tmp/linalg/mojmelo_matmul/*.mojo
 
 about:
-  homepage: https://github.com/yetalit/Mojmelo
+  homepage: https://yetalit.github.io/Mojmelo/
   license: BSD-3-Clause
   license_file: LICENSE
   summary: Machine Learning algorithms in pure Mojo.
