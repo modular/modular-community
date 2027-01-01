@@ -1,0 +1,64 @@
+context:
+  version: "0.1.0"
+  mojo_version: "==1.3.0"
+  io_uring_version: ">=0.3.0,<0.4"
+  max_version: "==26.8.0"
+
+package:
+  name: mojo-flywheel
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/Str-Gen/flywheel.git
+    rev: 8ffb07602c599986d077c531f346415b8d67bbb7
+
+build:
+  number: 0
+  # macOS is not supported yet, and mojo-io-uring is a Linux package.
+  skip:
+    - not linux
+  files:
+    - lib/mojo/flywheel.mojoc
+  script:
+    - mkdir -p "$PREFIX/lib/mojo"
+    - mojo precompile -I "$PREFIX/lib/mojo" src/flywheel -o "$PREFIX/lib/mojo/flywheel.mojoc"
+
+requirements:
+  build:
+    - mojo-compiler ${{ mojo_version }}
+  host:
+    - mojo-compiler ${{ mojo_version }}
+    - max-core ${{ max_version }}
+    - mojo-io-uring ${{ io_uring_version }}
+  run:
+    - mojo-compiler ${{ mojo_version }}
+    - max-core ${{ max_version }}
+    - mojo-io-uring ${{ io_uring_version }}
+
+tests:
+  - script:
+      # No source include path: imports must resolve to the installed packages.
+      # --uring and --direct fail on a host that does not permit them.
+      - mojo run -D ASSERT=all --target-accelerator=none tests/test_windows.mojo --uring --direct
+      - mojo run -D ASSERT=all --target-accelerator=none tests/test_batches.mojo uring direct
+    requirements:
+      run:
+        - gcc_${{ target_platform }}
+    files:
+      source:
+        - tests/test_windows.mojo
+        - tests/test_batches.mojo
+
+about:
+  homepage: https://github.com/Str-Gen/flywheel
+  repository: https://github.com/Str-Gen/flywheel
+  license: Apache-2.0 WITH LLVM-exception
+  license_file:
+    - LICENSE
+    - NOTICE
+  summary: Stream file windows and ordered batches to CPUs and GPUs in Mojo
+
+extra:
+  project_name: mojo-flywheel
+  maintainers:
+    - Str-Gen
