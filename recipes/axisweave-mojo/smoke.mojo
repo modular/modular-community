@@ -53,13 +53,13 @@ def main() raises:
     var packed = packing.pack(Span(inputs))
     var views = packing.unpack_views(Span(packed))
     assert_equal(views[1].materialize(), inputs[1])
-    var descriptors: Array[ImmSpan[Float32, origin_of(inputs[0])], 2] = [
+    var descriptors: Array[type_of(Span(inputs[0]).as_imm()), 2] = [
         Span(inputs[0]).as_imm(),
         Span(inputs[1]).as_imm(),
     ]
     assert_equal(packing.pack(Span(descriptors)), packed)
     var split = List[Float32](length=12, fill=0)
-    var outputs = Array[Span[mut=True, Float32, origin_of(split)], 2]()
+    var outputs = Array[type_of(Span(split)), 2]()
     outputs[0] = Span(split)[:6]
     outputs[1] = Span(split)[6:]
     packing.unpack_into(Span(packed), Span(outputs))
