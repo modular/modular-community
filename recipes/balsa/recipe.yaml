@@ -19,18 +19,18 @@ build:
   files:
     - lib/mojo/balsa.mojoc
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile -I ${{ PREFIX }}/lib/mojo src/balsa -o ${{ PREFIX }}/lib/mojo/balsa.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile -I ${{ PREFIX }}/lib/mojo src/balsa -o ${{ PREFIX }}/lib/mojo/balsa.mojoc"
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - max-core ${{ max_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "max-core ${{ max_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - max-core ${{ max_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "max-core ${{ max_version }}"
 
 tests:
   - script:

@@ -11,7 +11,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/mojo_csv.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/mojo_csv.mojoc"
 
 requirements:
   host:

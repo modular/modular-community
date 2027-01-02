@@ -20,7 +20,7 @@ extra:
 source:
   - git: https://github.com/martinvuyk/mojo_datetime.git
     tag: ${{ release }}
-  - url: https://github.com/martinvuyk/mojo_datetime/releases/download/${{ release }}/mojo_datetime.mojoc
+  - "url: https://github.com/martinvuyk/mojo_datetime/releases/download/${{ release }}/mojo_datetime.mojoc"
     sha256: ${{ artifact_sha256 }}
 
 package:
@@ -30,7 +30,7 @@ package:
 build:
   number: ${{ build_number }}
   script:
-    - cp mojo_datetime.mojoc ${{ PREFIX }}/lib/mojo/
+    - "cp mojo_datetime.mojoc ${{ PREFIX }}/lib/mojo/"
 
 requirements:
   host:

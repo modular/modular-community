@@ -15,16 +15,16 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile proptest -o ${{ PREFIX }}/lib/mojo/proptest.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile proptest -o ${{ PREFIX }}/lib/mojo/proptest.mojoc"
 
 requirements:
   build:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   host:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   run:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
 
 tests:
   - script:

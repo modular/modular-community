@@ -53,17 +53,17 @@ build:
 requirements:
   build:
     - ${{ compiler('c') }}
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - if: linux
       then: patchelf
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - mojo-net ${{ mojo_net_version }}
-    - openssl ${{ openssl_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mojo-net ${{ mojo_net_version }}"
+    - "openssl ${{ openssl_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - mojo-net ${{ mojo_net_version }}
-    - openssl ${{ openssl_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mojo-net ${{ mojo_net_version }}"
+    - "openssl ${{ openssl_version }}"
 
 tests:
   - requirements:

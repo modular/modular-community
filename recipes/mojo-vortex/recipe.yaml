@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/vortex.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/vortex.mojoc"
 
 requirements:
   host:

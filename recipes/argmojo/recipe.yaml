@@ -14,15 +14,15 @@ build:
   number: 0
   script:
     - mkdir -p ${PREFIX}/lib/mojo
-    - mojo precompile src/argmojo -o ${{ PREFIX }}/lib/mojo/argmojo.mojoc
+    - "mojo precompile src/argmojo -o ${{ PREFIX }}/lib/mojo/argmojo.mojoc"
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
 
 about:
   homepage: https://github.com/forfudan/argmojo

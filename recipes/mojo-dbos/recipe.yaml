@@ -14,8 +14,8 @@ build:
   # Flat root-level modules (imported bare, e.g. `from engine import ...`),
   # so they are installed at lib/mojo/ root, matching the -I usage in-repo.
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - for f in *.mojo; do case "$f" in test_*) ;; *) cp "$f" ${{ PREFIX }}/lib/mojo/ ;; esac; done
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "for f in *.mojo; do case "$f" in test_*) ;; *) cp "$f" ${{ PREFIX }}/lib/mojo/ ;; esac; done"
 
 requirements:
   host:

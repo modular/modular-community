@@ -19,13 +19,13 @@ build:
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - "ffmpeg ==8.0.1 *lgpl*"
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - "ffmpeg ==8.0.1 *lgpl*"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - "ffmpeg ==8.0.1 *lgpl*"
 
 about:

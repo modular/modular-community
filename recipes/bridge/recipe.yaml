@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package src/bridge -o ${{ PREFIX }}/lib/mojo/bridge.mojopkg
+    - "mojo package src/bridge -o ${{ PREFIX }}/lib/mojo/bridge.mojopkg"
 requirements:
   host:
     - max=25.4

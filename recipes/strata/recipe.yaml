@@ -19,13 +19,13 @@ build:
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - liblapack
     - libblas
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - liblapack
     - libblas
     - python >=3.10,<3.15
@@ -39,7 +39,7 @@ tests:
           - mojo run scripts/run_tests.mojo
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
         - python >=3.10,<3.15
     files:
       source:

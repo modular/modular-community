@@ -28,15 +28,15 @@ build:
 
 requirements:
   host:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   # pion-server loads libKGENCompilerRTShared (and the two libraries it pulls
   # in) from the compiler package at run time.
   run:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
 
 tests:
   - script:
-      - bash test_server.sh ${{ version }}
+      - "bash test_server.sh ${{ version }}"
     requirements:
       run:
         - python >=3.10

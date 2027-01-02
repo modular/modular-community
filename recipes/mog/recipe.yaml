@@ -14,18 +14,18 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile mog -o ${{ PREFIX }}/lib/mojo/mog.mojoc
+    - "mojo precompile mog -o ${{ PREFIX }}/lib/mojo/mog.mojoc"
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - mist ${{ mist_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mist ${{ mist_version }}"
   build:
-    - mojo-compiler ${{ mojo_version }}
-    - mist ${{ mist_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mist ${{ mist_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - mist ${{ mist_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mist ${{ mist_version }}"
 
 tests:
   - script:
@@ -34,11 +34,11 @@ tests:
           - sh -c 'find ./test -name test_*.mojo | xargs -I % pixi run mojo run -I . -D ASSERT=all %'
     requirements:
       build:
-        - mojo-compiler ${{ mojo_version }}
-        - mist ${{ mist_version }}
+        - "mojo-compiler ${{ mojo_version }}"
+        - "mist ${{ mist_version }}"
       run:
-        - mojo-compiler ${{ mojo_version }}
-        - mist ${{ mist_version }}
+        - "mojo-compiler ${{ mojo_version }}"
+        - "mist ${{ mist_version }}"
     files:
       source:
         - mog/

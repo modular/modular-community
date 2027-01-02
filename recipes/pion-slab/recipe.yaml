@@ -13,8 +13,8 @@ build:
   number: 0
   script:
     - python3 packages/build.py pion_slab --assemble-only
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile build/mojo-packages/src/pion_slab -o ${{ PREFIX }}/lib/mojo/pion_slab.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile build/mojo-packages/src/pion_slab -o ${{ PREFIX }}/lib/mojo/pion_slab.mojoc"
 
 requirements:
   build:

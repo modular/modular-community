@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package nabla -o ${{ PREFIX }}/lib/mojo/nabla.mojopkg
+    - "mojo package nabla -o ${{ PREFIX }}/lib/mojo/nabla.mojopkg"
 requirements:
   host:
     - max =25.3

@@ -24,14 +24,14 @@ build:
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
-    - max-core ${{ max_core_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "max-core ${{ max_core_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - max-core ${{ max_core_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "max-core ${{ max_core_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - max-core ${{ max_core_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "max-core ${{ max_core_version }}"
 
 tests:
   - script:

@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src/uuid -o ${{ PREFIX }}/lib/mojo/uuid.mojoc
+    - "mojo precompile src/uuid -o ${{ PREFIX }}/lib/mojo/uuid.mojoc"
 
 requirements:
   build:

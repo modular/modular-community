@@ -13,16 +13,16 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile -I src src/fp -o ${{ PREFIX }}/lib/mojo/fp.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile -I src src/fp -o ${{ PREFIX }}/lib/mojo/fp.mojoc"
     # The compiler leaves a first-run marker in the prefix; it is not part of the package.
-    - rm -f ${{ PREFIX }}/share/max/firstActivation
+    - "rm -f ${{ PREFIX }}/share/max/firstActivation"
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
     - ${{ pin_compatible('mojo-compiler', upper_bound='x.x') }}
 
@@ -36,7 +36,7 @@ tests:
           - mojo run docs/examples/iteration_chaining.mojo
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
     files:
       source:
         - docs/examples/quickstart.mojo

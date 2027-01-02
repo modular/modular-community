@@ -46,20 +46,20 @@ build:
 requirements:
   build:
     - ${{ compiler('c') }}
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - mojo-http2 ${{ family_version }}
-    - mojo-net ${{ family_version }}
-    - mojo-tls ${{ tls_version }}
-    - protomojo ${{ protomojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mojo-http2 ${{ family_version }}"
+    - "mojo-net ${{ family_version }}"
+    - "mojo-tls ${{ tls_version }}"
+    - "protomojo ${{ protomojo_version }}"
     - zlib
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - mojo-http2 ${{ family_version }}
-    - mojo-net ${{ family_version }}
-    - mojo-tls ${{ tls_version }}
-    - protomojo ${{ protomojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "mojo-http2 ${{ family_version }}"
+    - "mojo-net ${{ family_version }}"
+    - "mojo-tls ${{ tls_version }}"
+    - "protomojo ${{ protomojo_version }}"
     - zlib
 
 tests:

@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/tui.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/tui.mojoc"
 
 requirements:
   host:
@@ -38,7 +38,7 @@ about:
   homepage: https://github.com/elviskahoro/mojo-tui
   license: Apache-2.0
   license_file: LICENSE
-  summary: A Charm-style TUI stack written from scratch in Mojo: term, style, tone, tea, bubbles, huh, log, pflag, cobra, fang.
+  summary: " A Charm-style TUI stack written from scratch in Mojo: term, style, tone, tea, bubbles, huh, log, pflag, cobra, fang."
   repository: https://github.com/elviskahoro/mojo-tui
 
 extra:

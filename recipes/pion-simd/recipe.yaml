@@ -13,8 +13,8 @@ build:
   number: 0
   script:
     - python3 packages/build.py pion_simd --assemble-only
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile build/mojo-packages/src/pion_simd -o ${{ PREFIX }}/lib/mojo/pion_simd.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile build/mojo-packages/src/pion_simd -o ${{ PREFIX }}/lib/mojo/pion_simd.mojoc"
 
 requirements:
   build:

@@ -18,16 +18,16 @@ build:
     # the thread pool makes x86-64 Linux futex syscalls (molina/parallel.mojo)
     - not (linux and x86_64)
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile molina -o ${{ PREFIX }}/lib/mojo/molina.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile molina -o ${{ PREFIX }}/lib/mojo/molina.mojoc"
 
 requirements:
   build:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   host:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   run:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
 
 tests:
   - script:

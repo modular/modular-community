@@ -26,9 +26,9 @@ package:
   version: ${{ version }}
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
     - ${{ pin_compatible('mojo-compiler') }}
 source:

@@ -14,7 +14,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package src/mojoini -o ${{ PREFIX }}/lib/mojo/mojoini.mojopkg
+    - "mojo package src/mojoini -o ${{ PREFIX }}/lib/mojo/mojoini.mojopkg"
 
 requirements:
   host:

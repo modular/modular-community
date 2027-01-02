@@ -14,19 +14,19 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile src/difpatch -o ${{ PREFIX }}/lib/mojo/difpatch.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile src/difpatch -o ${{ PREFIX }}/lib/mojo/difpatch.mojoc"
     # The compiler leaves a first-run marker in the prefix; it is not part of the package.
-    - rm -f ${{ PREFIX }}/share/max/firstActivation
+    - "rm -f ${{ PREFIX }}/share/max/firstActivation"
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
     # Exact pin: a .mojoc only loads under the compiler that built it.
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
 
 tests:
   - script:

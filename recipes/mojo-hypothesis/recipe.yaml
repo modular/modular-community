@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/hypothesis.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/hypothesis.mojoc"
 
 requirements:
   host:
@@ -38,7 +38,7 @@ about:
   homepage: https://github.com/elviskahoro/mojo-hypothesis
   license: Apache-2.0
   license_file: LICENSE
-  summary: Property-based testing for Mojo: strategies, shrinking, seed replay
+  summary: " Property-based testing for Mojo: strategies, shrinking, seed replay"
   repository: https://github.com/elviskahoro/mojo-hypothesis
 
 extra:

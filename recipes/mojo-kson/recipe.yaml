@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/kson.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/kson.mojoc"
 
 requirements:
   host:

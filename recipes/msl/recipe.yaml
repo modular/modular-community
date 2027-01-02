@@ -13,17 +13,17 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile -I ${{ PREFIX }}/lib/mojo msl -o ${{ PREFIX }}/lib/mojo/msl.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile -I ${{ PREFIX }}/lib/mojo msl -o ${{ PREFIX }}/lib/mojo/msl.mojoc"
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - mojoblas
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - mojoblas
 
 about:

@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src -o ${{ PREFIX }}/lib/mojo/just_bash.mojoc
+    - "mojo precompile src -o ${{ PREFIX }}/lib/mojo/just_bash.mojoc"
 
 requirements:
   host:
@@ -38,7 +38,7 @@ about:
   homepage: https://github.com/elviskahoro/mojo-just-bash
   license: Apache-2.0
   license_file: LICENSE
-  summary: Pure-Mojo port of just-bash-py: sandboxed bash emulation for agents
+  summary: " Pure-Mojo port of just-bash-py: sandboxed bash emulation for agents"
   repository: https://github.com/elviskahoro/mojo-just-bash
 
 extra:

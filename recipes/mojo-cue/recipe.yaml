@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile cue -o ${{ PREFIX }}/lib/mojo/cue.mojoc
+    - "mojo precompile cue -o ${{ PREFIX }}/lib/mojo/cue.mojoc"
 
 requirements:
   host:
@@ -38,7 +38,7 @@ about:
   homepage: https://github.com/elviskahoro/mojo-cue
   license: Apache-2.0
   license_file: LICENSE
-  summary: Pure-Mojo port of CUE (cuelang.org): lexer, parser, evaluator, cue-py-mirrored API
+  summary: " Pure-Mojo port of CUE (cuelang.org): lexer, parser, evaluator, cue-py-mirrored API"
   repository: https://github.com/elviskahoro/mojo-cue
 
 extra:
