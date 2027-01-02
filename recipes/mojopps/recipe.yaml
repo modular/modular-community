@@ -1,0 +1,69 @@
+context:
+  version: "0.1.0"
+  mojo_version: "==1.3.0"
+  max_version: "==26.8.0"
+
+package:
+  name: mojopps
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/Str-Gen/mojopps.git
+    rev: db4a94b4f89b6c919ae0cdd98e8b03f8f9b03fc6
+
+build:
+  number: 0
+  files:
+    - bin/mojopps
+  skip:
+    - target_platform != "linux-64"
+  script:
+    - mkdir -p "$PREFIX/bin"
+    - >-
+      "$PREFIX/bin/mojo" build --target-accelerator=none --target-cpu=x86-64
+      -I deps/pyroquet/src -I deps/mojo-snappy/src -I deps/flywheel/src
+      src/main.mojo -o "$PREFIX/bin/mojopps"
+
+requirements:
+  host:
+    - mojo-compiler ${{ mojo_version }}
+    - max-core ${{ max_version }}
+  run:
+    - __glibc >=2.34
+    - mojo-compiler ${{ mojo_version }}
+    - max-core ${{ max_version }}
+
+tests:
+  - script:
+      - test "$(mojopps --version)" = "mojopps ${{ version }}"
+      - mojopps --help
+      - sample=rf-offline-processing/rustiflow/tests/data/nmap_tcp_syn_version_two_if.pcapng
+      - mojopps -f basic --stats "$sample" > flows.csv 2> stats.txt
+      - grep -q 'records 45 packets 45 rows 17 ' stats.txt
+      - test "$(wc -l < flows.csv)" -eq 18
+      - mojopps -o parquet --export-path flows.parquet "$sample"
+      - test "$(tail -c 4 flows.parquet)" = PAR1
+    files:
+      source:
+        - rf-offline-processing/rustiflow/tests/data/nmap_tcp_syn_version_two_if.pcapng
+
+about:
+  homepage: https://github.com/Str-Gen/mojopps
+  repository: https://github.com/Str-Gen/mojopps
+  summary: Extract bidirectional flows from offline pcap and pcapng captures
+  license: Apache-2.0 WITH LLVM-exception
+  license_file:
+    - LICENSE
+    - deps/flywheel/LICENSE
+    - deps/flywheel/NOTICE
+    - deps/pyroquet/LICENSE
+    - deps/pyroquet/THIRD_PARTY_NOTICES.md
+    - deps/pyroquet/licenses/*
+    - deps/mojo-snappy/LICENSE
+    - deps/mojo-snappy/THIRD_PARTY_NOTICES.md
+    - rf-offline-processing/LICENSE
+
+extra:
+  project_name: mojopps
+  maintainers:
+    - Str-Gen
