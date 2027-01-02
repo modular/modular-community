@@ -13,16 +13,16 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile src/symspell -o ${{ PREFIX }}/lib/mojo/symspell.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile src/symspell -o ${{ PREFIX }}/lib/mojo/symspell.mojoc"
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
 
 tests:
   - script:
@@ -35,7 +35,7 @@ tests:
         - data/
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
 
 about:
   homepage: https://github.com/meequz/symspell.mojo

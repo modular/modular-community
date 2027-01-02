@@ -15,8 +15,8 @@ build:
     - osx
     - win
   script:
-    - mkdir -p ${{ PREFIX }}/bin
-    - mojo build -I src src/main.mojo -o ${{ PREFIX }}/bin/flare-routegen
+    - "mkdir -p ${{ PREFIX }}/bin"
+    - "mojo build -I src src/main.mojo -o ${{ PREFIX }}/bin/flare-routegen"
 
 requirements:
   host:

@@ -12,8 +12,8 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile src/heat_url -o ${{ PREFIX }}/lib/mojo/heat_url.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile src/heat_url -o ${{ PREFIX }}/lib/mojo/heat_url.mojoc"
 
 requirements:
   host:

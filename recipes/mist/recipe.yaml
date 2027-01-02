@@ -13,14 +13,14 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile mist -o ${{ PREFIX }}/lib/mojo/mist.mojoc
+    - "mojo precompile mist -o ${{ PREFIX }}/lib/mojo/mist.mojoc"
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
 
 tests:
   - script:
@@ -29,9 +29,9 @@ tests:
           - sh -c 'find ./test -name test_*.mojo | xargs -I % pixi run mojo run -I . -D ASSERT=all %'
     requirements:
       build:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
     files:
       source:
         - mist/

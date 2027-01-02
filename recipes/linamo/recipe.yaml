@@ -20,15 +20,15 @@ build:
 
 requirements:
   host:
-    - mojo-compiler ${{ mojo_version }}
-    - decimo ${{ decimo_version }}
-    - max-core ${{ max_core_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "decimo ${{ decimo_version }}"
+    - "max-core ${{ max_core_version }}"
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
-    - decimo ${{ decimo_version }}
-    - max-core ${{ max_core_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "decimo ${{ decimo_version }}"
+    - "max-core ${{ max_core_version }}"
 
 about:
   homepage: https://github.com/mojomath/linamo

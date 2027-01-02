@@ -15,7 +15,7 @@ build:
   script:
     # Precompile the `duckdb` package into $PREFIX/lib/mojo/. Installing it at
     # this path lets the Mojo compiler find the package automatically.
-    - mojo precompile duckdb -o ${{ PREFIX }}/lib/mojo/duckdb.mojoc
+    - "mojo precompile duckdb -o ${{ PREFIX }}/lib/mojo/duckdb.mojoc"
 
 requirements:
   build:

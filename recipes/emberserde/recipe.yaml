@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile emberserde -o ${{ PREFIX }}/lib/mojo/emberserde.mojoc
+    - "mojo precompile emberserde -o ${{ PREFIX }}/lib/mojo/emberserde.mojoc"
 
 requirements:
   host:

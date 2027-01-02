@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo precompile src/crypto -o ${{ PREFIX }}/lib/mojo/crypto.mojoc
+    - "mojo precompile src/crypto -o ${{ PREFIX }}/lib/mojo/crypto.mojoc"
 
 requirements:
   build:

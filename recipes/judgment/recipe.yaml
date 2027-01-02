@@ -75,18 +75,18 @@ build:
 requirements:
   build:
     - python >=3.11
-    - mojo-compiler ${{ mojo_version }}
-    - apn_mojo ${{ apn_version }}
-    - fp_mojo ${{ fp_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "apn_mojo ${{ apn_version }}"
+    - "fp_mojo ${{ fp_version }}"
   host:
     - python >=3.11
-    - mojo-compiler ${{ mojo_version }}
-    - apn_mojo ${{ apn_version }}
-    - fp_mojo ${{ fp_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "apn_mojo ${{ apn_version }}"
+    - "fp_mojo ${{ fp_version }}"
   run:
     - ${{ pin_compatible('mojo-compiler', upper_bound='x.x') }}
-    - apn_mojo ${{ apn_version }}
-    - fp_mojo ${{ fp_version }}
+    - "apn_mojo ${{ apn_version }}"
+    - "fp_mojo ${{ fp_version }}"
     - ${{ pin_compatible('python', lower_bound='x.x', upper_bound='x.x') }}
 
 tests:
@@ -98,7 +98,7 @@ tests:
         - docs/examples/python/store/binary_roundtrip.py
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
     script:
       interpreter: bash
       content:

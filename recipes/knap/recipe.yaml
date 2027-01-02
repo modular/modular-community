@@ -89,9 +89,9 @@ build:
 
 requirements:
   build:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   host:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   # pin_compatible would be the idiomatic choice here and it is deliberately
   # not used. It derives a range from whatever version resolved at build
   # time, and a range is exactly what a precompiled Mojo artefact cannot
@@ -99,7 +99,7 @@ requirements:
   # compatible with another compiler version, and the ABI is explicitly not
   # stable. An exact pin turns that into a solver error at install time.
   run:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
 
 tests:
   - script:

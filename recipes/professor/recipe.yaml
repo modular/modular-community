@@ -13,14 +13,14 @@ source:
 build:
   number: 0
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - cp -R src/professor ${{ PREFIX }}/lib/mojo/
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "cp -R src/professor ${{ PREFIX }}/lib/mojo/"
 
 requirements:
   build:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   host:
-    - mojo-compiler ==${{ mojo_version }}
+    - "mojo-compiler ==${{ mojo_version }}"
   run:
     - ${{ pin_compatible('mojo-compiler') }}
 

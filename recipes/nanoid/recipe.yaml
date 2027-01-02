@@ -13,7 +13,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package nanoid -o ${{ PREFIX }}/lib/mojo/nanoid.mojopkg
+    - "mojo package nanoid -o ${{ PREFIX }}/lib/mojo/nanoid.mojopkg"
 
 requirements:
   host:

@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package src -o ${{ PREFIX }}/lib/mojo/infrared.mojopkg
+    - "mojo package src -o ${{ PREFIX }}/lib/mojo/infrared.mojopkg"
 requirements:
   host:
     - max=24.5

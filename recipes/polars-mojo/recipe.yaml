@@ -29,11 +29,11 @@ build:
       fi
       cp "$TARGET_DIR/libpolars_ffi.a" ${{ PREFIX }}/lib/
 
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile molars -o ${{ PREFIX }}/lib/mojo/molars.mojoc
-    - cp -r molars ${{ PREFIX }}/lib/mojo/molars
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile molars -o ${{ PREFIX }}/lib/mojo/molars.mojoc"
+    - "cp -r molars ${{ PREFIX }}/lib/mojo/molars"
 
-    - mkdir -p ${{ PREFIX }}/etc/conda/activate.d ${{ PREFIX }}/etc/conda/deactivate.d
+    - "mkdir -p ${{ PREFIX }}/etc/conda/activate.d ${{ PREFIX }}/etc/conda/deactivate.d"
     - |
       cat << 'EOF' > ${{ PREFIX }}/etc/conda/activate.d/molars.sh
       export _MOLARS_OLD_LIBRARY_PATH="${LIBRARY_PATH:-}"
@@ -64,14 +64,14 @@ requirements:
     - ${{ compiler('c') }}
     - ${{ compiler('rust') }}
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
     - ${{ pin_compatible('mojo-compiler') }}
 
 tests:
   - package_contents:
       files:
-        - lib/libpolars_ffi.${{ "dylib" if osx else "so" }}
+        - "lib/libpolars_ffi.${{ "dylib" if osx else "so" }}"
         - lib/libpolars_ffi.a
         - lib/mojo/molars.mojoc
   - files:

@@ -12,7 +12,7 @@ source:
 build:
   number: 0
   script:
-    - mojo package mimage -o ${{ PREFIX }}/lib/mojo/mimage.mojopkg
+    - "mojo package mimage -o ${{ PREFIX }}/lib/mojo/mimage.mojopkg"
 requirements:
   host:
     - max=25.2
@@ -23,7 +23,7 @@ tests:
   - script:
       - if: unix
         then:
-          - mojo run -I ${{ PREFIX }}/lib/mojo/mimage.mojopkg  tests/test_open_png.mojo
+          - "mojo run -I ${{ PREFIX }}/lib/mojo/mimage.mojopkg  tests/test_open_png.mojo"
 
     requirements:
       run:

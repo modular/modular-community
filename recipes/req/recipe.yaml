@@ -43,14 +43,14 @@ build:
 requirements:
   build:
     - ${{ compiler('c') }}
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - libcurl >=7.85
     - libzlib
     - zlib
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - ${{ pin_compatible('libcurl') }}
     - ${{ pin_compatible('libzlib') }}
     - libbrotlidec >=1,<2

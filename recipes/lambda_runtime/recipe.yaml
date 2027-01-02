@@ -17,15 +17,15 @@ build:
     - mkdir -p ${PREFIX}/share/lambda_runtime
     - mkdir -p ${PREFIX}/bin
     # Mojo library (import lambda_runtime)
-    - mojo package lambda_runtime -o ${{ PREFIX }}/lib/mojo/lambda_runtime.mojopkg
+    - "mojo package lambda_runtime -o ${{ PREFIX }}/lib/mojo/lambda_runtime.mojopkg"
     # Scaffold: Dockerfile, build/deploy scripts, starter handler
-    - cp -R scaffold/Dockerfile scaffold/build.sh scaffold/main.mojo scaffold/pixi.toml scaffold/.gitignore scaffold/.dockerignore ${{ PREFIX }}/share/lambda_runtime/
-    - mkdir -p ${{ PREFIX }}/share/lambda_runtime/scripts
-    - cp scaffold/scripts/deploy.sh ${{ PREFIX }}/share/lambda_runtime/scripts/deploy.sh
-    - chmod +x ${{ PREFIX }}/share/lambda_runtime/build.sh ${{ PREFIX }}/share/lambda_runtime/scripts/deploy.sh
+    - "cp -R scaffold/Dockerfile scaffold/build.sh scaffold/main.mojo scaffold/pixi.toml scaffold/.gitignore scaffold/.dockerignore ${{ PREFIX }}/share/lambda_runtime/"
+    - "mkdir -p ${{ PREFIX }}/share/lambda_runtime/scripts"
+    - "cp scaffold/scripts/deploy.sh ${{ PREFIX }}/share/lambda_runtime/scripts/deploy.sh"
+    - "chmod +x ${{ PREFIX }}/share/lambda_runtime/build.sh ${{ PREFIX }}/share/lambda_runtime/scripts/deploy.sh"
     # CLI on PATH after pixi add / conda install
-    - cp scripts/lambda-runtime-init ${{ PREFIX }}/bin/lambda-runtime-init
-    - chmod +x ${{ PREFIX }}/bin/lambda-runtime-init
+    - "cp scripts/lambda-runtime-init ${{ PREFIX }}/bin/lambda-runtime-init"
+    - "chmod +x ${{ PREFIX }}/bin/lambda-runtime-init"
 
 requirements:
   host:

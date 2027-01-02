@@ -30,7 +30,7 @@ requirements:
     - ninja
     - patchelf
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - if: linux
       then:
         - xorg-xorgproto
@@ -42,7 +42,7 @@ requirements:
         - xorg-libxext
         - libgl-devel
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     - if: linux
       then:
         - xorg-libx11
@@ -60,7 +60,7 @@ tests:
           - mojo --version
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
 
 about:
   homepage: https://github.com/kivicode/mojo-raylib

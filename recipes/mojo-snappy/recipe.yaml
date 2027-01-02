@@ -18,16 +18,16 @@ build:
   files:
     - lib/mojo/mojo_snappy.mojoc
   script:
-    - mkdir -p ${{ PREFIX }}/lib/mojo
-    - mojo precompile src/mojo_snappy -o ${{ PREFIX }}/lib/mojo/mojo_snappy.mojoc
+    - "mkdir -p ${{ PREFIX }}/lib/mojo"
+    - "mojo precompile src/mojo_snappy -o ${{ PREFIX }}/lib/mojo/mojo_snappy.mojoc"
 
 requirements:
   build:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   run:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
 
 tests:
   - script:

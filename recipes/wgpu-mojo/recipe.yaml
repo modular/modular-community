@@ -53,20 +53,20 @@ build:
 requirements:
   build:
     - ${{ compiler('c') }}
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
   host:
-    - mojo-compiler ${{ mojo_version }}
+    - "mojo-compiler ${{ mojo_version }}"
     # Both are real link-time and run-time dependencies of the C bridges built
     # by conda.recipe/build.sh, and both are what make `pixi add wgpu-mojo`
     # sufficient on its own -- the previous revision downloaded wgpu-native
     # from GitHub Releases at build time and left glfw to the user entirely.
-    - wgpu-native ==${{ wgpu_native_version }}
+    - "wgpu-native ==${{ wgpu_native_version }}"
     - glfw >=3.4,<4
   run:
     # Exact, not pin_compatible: the shipped .mojoc only loads in the compiler
     # version that built it.
-    - mojo-compiler ${{ mojo_version }}
-    - wgpu-native ==${{ wgpu_native_version }}
+    - "mojo-compiler ${{ mojo_version }}"
+    - "wgpu-native ==${{ wgpu_native_version }}"
     - glfw >=3.4,<4
 
 tests:
@@ -79,7 +79,7 @@ tests:
         - test_package.mojo
     requirements:
       run:
-        - mojo ${{ mojo_version }}
+        - "mojo ${{ mojo_version }}"
 
 about:
   homepage: https://github.com/Hundo1018/wgpu-mojo
