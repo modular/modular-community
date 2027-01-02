@@ -7,7 +7,7 @@ package:
 
 source:
   - git: https://github.com/idlab-discover/pyroquet.git
-    rev: bcad18a7c77db5afb2c5bb9bc24fcfb8002f1dce
+    rev: 889bbc867e9a6b391afd91111c6cc1cb33b5ffb5
 
 build:
   number: 0
