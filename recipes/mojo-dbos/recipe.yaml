@@ -15,7 +15,7 @@ build:
   # so they are installed at lib/mojo/ root, matching the -I usage in-repo.
   script:
     - "mkdir -p ${{ PREFIX }}/lib/mojo"
-    - "for f in *.mojo; do case "$f" in test_*) ;; *) cp "$f" ${{ PREFIX }}/lib/mojo/ ;; esac; done"
+    - 'for f in *.mojo; do case "$f" in test_*) ;; *) cp "$f" ${{ PREFIX }}/lib/mojo/ ;; esac; done'
 
 requirements:
   host:
@@ -33,8 +33,8 @@ tests:
         else: exit 0
     files:
       source:
-        - test_*.mojo
-        - *.mojo
+        - "test_*.mojo"
+        - "*.mojo"
     requirements:
       build:
         - mojo =1.3.0
