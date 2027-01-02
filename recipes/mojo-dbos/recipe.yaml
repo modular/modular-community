@@ -1,0 +1,55 @@
+context:
+  version: 0.1.0
+
+package:
+  name: "mojo-dbos"
+  version: ${{ version }}
+
+source:
+  - git: https://github.com/elviskahoro/mojo-dbos.git
+    tag: v${{ version }}
+
+build:
+  number: 0
+  # Flat root-level modules (imported bare, e.g. `from engine import ...`),
+  # so they are installed at lib/mojo/ root, matching the -I usage in-repo.
+  script:
+    - mkdir -p ${{ PREFIX }}/lib/mojo
+    - for f in *.mojo; do case "$f" in test_*) ;; *) cp "$f" ${{ PREFIX }}/lib/mojo/ ;; esac; done
+
+requirements:
+  host:
+    - mojo-compiler =1.3.0
+  build:
+    - mojo-compiler =1.3.0
+  run:
+    - ${{ pin_compatible('mojo-compiler') }}
+    - mojo-otel =0.1.0
+
+tests:
+  - script:
+      - if: unix
+        then: mojo test test_engine.mojo -I ${{ PREFIX }}/lib/mojo
+        else: exit 0
+    files:
+      source:
+        - test_*.mojo
+        - *.mojo
+    requirements:
+      build:
+        - mojo =1.3.0
+        - mojo-otel =0.1.0
+      run:
+        - mojo =1.3.0
+        - mojo-otel =0.1.0
+
+about:
+  homepage: https://github.com/elviskahoro/mojo-dbos
+  license: MIT
+  license_file: LICENSE
+  summary: Native Mojo port of DBOS durable execution (workflows, steps, queues, recovery, tracing)
+  repository: https://github.com/elviskahoro/mojo-dbos
+
+extra:
+  maintainers:
+    - elviskahoro
